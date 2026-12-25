@@ -208,6 +208,10 @@ WSROOT=/some/dir/outside/this/repo .venv/bin/python harness.py edits large 0,1,2
 .venv/bin/python harness.py baselines large 0 1 2
 ROUND=2 .venv/bin/python analyze.py && .venv/bin/python fidelity.py && .venv/bin/python plot.py
 ```
+`fidelity.py` takes `ROUND` like `analyze.py`. The committed `results/fidelity.*` are
+`ROUND=1`; the text-arm rows are the same in every mode. It rebuilds a missing `test.npy`
+from its seed. The XL `model_out.json` files are not in the repo, so a fresh clone reproduces
+the Large rows only.
 Laya: put `laya/ground_truth/departments_truth.py` and PolyAI/banking77 (`data/`) in
 `$WEIGHT_EDIT_HIDDEN` (default `~/.weight-edit-hidden/laya`), download
 `convaiinnovations/laya` into `laya/hub`, then:
